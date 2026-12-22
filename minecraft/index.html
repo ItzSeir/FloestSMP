@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>葉離社群｜麥塊</title>
-<link href="Profile Pitcure/葉離.png" rel="icon" type="image/png"/>
+<link href="https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/%E8%91%89%E9%9B%A2.png" rel="icon" type="image/png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
@@ -432,7 +432,7 @@
       border:1px solid var(--line);
       background:
         linear-gradient(180deg, rgba(15,76,92,.12), rgba(42,157,143,.16)),
-        url("../pitcure/1.16.5/1.png") center / cover no-repeat;
+        url("https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/1.png") center / cover no-repeat;
       box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
       overflow:hidden;
     }
@@ -2779,12 +2779,68 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 }
 
 </style>
+
+<style id="floest-hub-update">
+/* Four published versions use a balanced grid at every breakpoint. */
+.fl-site.fl-hub #versions .portalGrid {grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+.fl-site.fl-hub #versions .portalCard {min-height:228px!important;padding:18px!important;}
+.fl-site.fl-hub #versions .portalMeta {gap:5px;}
+.fl-site.fl-hub #versions .portalTitle {font-size:clamp(24px,2.6vw,30px)!important;}
+.fl-site.fl-hub #versions .portalDesc {font-size:13px!important;line-height:1.6!important;}
+@media(max-width:1080px) {
+ .fl-site.fl-hub #versions .portalGrid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media(max-width:540px) {
+ .fl-site.fl-hub #versions .portalGrid {grid-template-columns:minmax(0,1fr)!important;}
+ .fl-site.fl-hub #versions .portalCard {min-height:210px!important;}
+}
+.fl-site.fl-hub #gallery .galleryItem[data-image] {cursor:zoom-in;}
+.fl-site.fl-hub #gallery .galleryItem[data-image]:focus-visible {outline:3px solid var(--sea);outline-offset:4px;}
+html:has(#galleryViewer[open]),body.gallery-viewer-open {overflow:hidden!important;overscroll-behavior:none;}
+#galleryViewer {
+ position:fixed;inset:0;margin:0;border:0;box-sizing:border-box;
+ width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;
+ background:#111b20;color:#f6faf8;overflow:hidden;padding:12px 16px;
+}
+#galleryViewer[open] {
+ display:grid;grid-template-columns:52px minmax(0,1fr) 52px;
+ grid-template-rows:48px minmax(0,1fr) 48px;
+ grid-template-areas:"header header header" "prev image next" ". footer .";gap:10px 12px;
+}
+#galleryViewer .viewerHead {grid-area:header;display:flex;justify-content:space-between;align-items:center;gap:16px;min-width:0;}
+#galleryViewer .viewerTitle {color:inherit;font-size:clamp(14px,1.6vw,17px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#galleryViewer .viewerStage {grid-area:image;position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;}
+#galleryViewer .viewerImage {display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;}
+#galleryViewer .viewerStatus {position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#f7fff8;}
+#galleryViewer .viewerStatus[hidden] {display:none;}
+#galleryViewer button, #galleryViewer .viewerDownload {border:1px solid #ffffff35;background:#ffffff10;color:#fff;border-radius:12px;display:inline-grid;place-items:center;font-family:inherit;cursor:pointer;text-decoration:none;}
+#galleryViewer button:hover {background:#ffffff24;}
+#galleryViewer button:focus-visible, #galleryViewer a:focus-visible {outline:2px solid #b0e2c3;outline-offset:3px;}
+#galleryViewer .viewerClose {flex:0 0 44px;width:44px;height:44px;border-radius:50%;font-size:26px;}
+#galleryViewer .viewerPrev,#galleryViewer .viewerNext {align-self:center;justify-self:center;width:46px;height:54px;font-size:29px;}
+#galleryViewer .viewerPrev {grid-area:prev;}
+#galleryViewer .viewerNext {grid-area:next;}
+#galleryViewer .viewerActions {grid-area:footer;justify-self:center;align-self:center;display:flex;align-items:center;gap:8px;}
+#galleryViewer .viewerDownload {padding:0 19px;min-height:44px;border-radius:999px;background:#247c68;border-color:transparent;font-size:13px;font-weight:700;white-space:nowrap;}
+#galleryViewer .viewerDownload:hover {background:#2e927a;}
+@media(max-width:680px) {
+ #galleryViewer {padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));}
+ #galleryViewer[open] {grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:44px minmax(0,1fr) 48px;grid-template-areas:"header header header" "image image image" "prev footer next";gap:8px;}
+ #galleryViewer .viewerPrev,#galleryViewer .viewerNext {width:44px;height:44px;}
+}
+@media(max-height:440px) and (orientation:landscape) {
+ #galleryViewer[open] {grid-template-columns:40px minmax(0,1fr) 40px;grid-template-rows:36px minmax(0,1fr) 36px;grid-template-areas:"header header header" "prev image next" ". footer .";gap:4px 8px;padding:5px 8px;}
+ #galleryViewer .viewerClose,#galleryViewer .viewerPrev,#galleryViewer .viewerNext {width:36px;height:36px;}
+ #galleryViewer .viewerDownload {min-height:32px;}
+}
+</style>
+
 </head>
 <body class="fl-site fl-hub"><div aria-hidden="true" class="fl-progress"></div>
 <main class="page">
 <header class="topbar">
 <a aria-label="返回葉離首頁" class="brand" href="../">
-<div class="brandMark"> <img alt="葉離" onerror="this.style.display='none'" src="https://raw.githubusercontent.com/ItzSeir/ItzSeir/bc6a1e6687c70f0eb1ddcbd431e869bf2262dadb/Profile%20Pitcure/%E8%91%89%E9%9B%A2.png"/> </div>
+<div class="brandMark"> <img alt="葉離" onerror="this.style.display='none'" src="https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/%E8%91%89%E9%9B%A2.png"/> </div>
 <div class="brandText">
 <strong>葉離社群</strong>
 <span>麥塊</span>
@@ -2859,18 +2915,18 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 <div class="heroActions">
 <a class="actionBtn" href="#versions">選擇版本</a>
 <a class="actionBtn ghostBtn" href="#downloads">下載地圖</a>
-<a class="actionBtn ghostBtn" href="1.16.5.html">前往 1.16.5</a>
+<a class="actionBtn ghostBtn" href="1.21.html">最新版本 1.21</a>
 </div>
 </div>
 <aside class="summaryPanel">
 <div aria-label="Minecraft 精選圖片" class="summaryImg"></div>
 <div class="miniPill"><span class="pillDot"></span>版本整理</div>
-<h2 class="summaryTitle">版本、城鎮與建築回憶集中區</h2>
-<p class="summaryText">用同一個入口連到所有 Minecraft 版本頁，避免之後版本變多時首頁太亂。</p>
+<h2 class="summaryTitle">生存世界與建築回憶</h2>
+<p class="summaryText">重溫四個原味生存版本的城鎮、基地與成員共同留下的遊戲回憶。</p>
 <div class="statGrid">
 <div class="statBox">
-<div class="statNum">1.16.5</div>
-<div class="statLabel">已建立頁面</div>
+<div class="statNum">4</div>
+<div class="statLabel">生存版本</div>
 </div>
 <div class="statBox">
 <div class="statNum">4</div>
@@ -2888,34 +2944,32 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </div>
 </div>
 <div class="portalGrid">
-<a class="portalCard" href="1.16.5" style="--portal-img:url('../data/1.16.5/1.png');"><span class="portal-corner" aria-hidden="true">↗</span>
+<a class="portalCard" href="1.16.5.html" style="--portal-img:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/1.png');"><span class="portal-corner" aria-hidden="true">↗</span>
 <div class="portalContent">
-<div class="portalMeta">
-<span class="portalBadge">原味生存</span>
-<span class="portalStatus">開放</span>
-</div>
+<div class="portalMeta"><span class="portalBadge">原味生存</span><span class="portalStatus">開放</span></div>
 <h3 class="portalTitle">1.16.5</h3>
-<p class="portalDesc">我們相遇後的首張生存地圖。</p>
+<p class="portalDesc">我們相遇後的首張生存地圖，鯨魚鎮與主城的回憶。</p>
 </div>
 </a>
-<a class="portalCard" href="1.19.1" style="--portal-img:url('../data/1.19.1/1.png');"><span class="portal-corner" aria-hidden="true">↗</span>
+<a class="portalCard" href="1.19.1.html" style="--portal-img:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.19.1/1.png');"><span class="portal-corner" aria-hidden="true">↗</span>
 <div class="portalContent">
-<div class="portalMeta">
-<span class="portalBadge">原味生存</span>
-<span class="portalStatus">開放</span>
-</div>
-<h3 class="portalTitle">1.19</h3>
-<p class="portalDesc">分居建築的開始 也是最多建築的地方紀錄。</p>
+<div class="portalMeta"><span class="portalBadge">原味生存</span><span class="portalStatus">開放</span></div>
+<h3 class="portalTitle">1.19.1</h3>
+<p class="portalDesc">從各自的住所到基地、山谷與繁花森林。</p>
 </div>
 </a>
-<a class="portalCard locked" href="#" onclick="return false;" style="--portal-img:linear-gradient(135deg, rgba(15,76,92,.62), rgba(42,157,143,.42)), url('../pitcure/1.16.5/3.png');"><span class="portal-corner" aria-hidden="true">↗</span>
+<a class="portalCard" href="1.20.1.html" style="--portal-img:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.20.1/1.png');"><span class="portal-corner" aria-hidden="true">↗</span>
 <div class="portalContent">
-<div class="portalMeta">
-<span class="portalBadge">未來版本</span>
-<span class="portalStatus">整理中</span>
+<div class="portalMeta"><span class="portalBadge">原味生存</span><span class="portalStatus">開放</span></div>
+<h3 class="portalTitle">1.20.1</h3>
+<p class="portalDesc">重溫這段生存時期的建築與地標。</p>
 </div>
-<h3 class="portalTitle">更多版本</h3>
-<p class="portalDesc">整理中</p>
+</a>
+<a class="portalCard" href="1.21.html" style="--portal-img:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/1.png');"><span class="portal-corner" aria-hidden="true">↗</span>
+<div class="portalContent">
+<div class="portalMeta"><span class="portalBadge">原味生存</span><span class="portalStatus">開放</span></div>
+<h3 class="portalTitle">1.21</h3>
+<p class="portalDesc">回顧新世界的建築與探索回憶。</p>
 </div>
 </a>
 </div>
@@ -2932,17 +2986,17 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 <article class="infoCard">
 <div class="infoIcon">城</div>
 <h3>城鎮與基地</h3>
-<p>整理不同版本中的主城、玩家基地、商店街、紀念建築與道路規劃。</p>
+<p>探索不同版本的主城、玩家基地、商店街、紀念建築及道路。</p>
 </article>
 <article class="infoCard">
 <div class="infoIcon">人</div>
 <h3>參與成員</h3>
-<p>每個版本可以記錄參與玩家、建造者、美化者與輔助者，保留誰一起完成了什麼。</p>
+<p>認識各個世界的參與玩家、建造者、美化者與協助成員。</p>
 </article>
 <article class="infoCard">
 <div class="infoIcon">圖</div>
 <h3>精選圖片</h3>
-<p>放置版本代表截圖、地標建築、活動照片與值得保存的回憶畫面。</p>
+<p>欣賞代表性地標、建築與旅途中留下的精彩截圖。</p>
 </article>
 </div>
 </section>
@@ -2960,7 +3014,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 <div class="miniPill"><span class="pillDot"></span>世界存檔</div>
 <h3 class="downloadTitle">原味生存地圖存檔</h3>
 <p class="downloadText">
-              這裡集中放置葉離 / 花祭 Minecraft 原味生存地圖檔案。包含回溯檔案與不同版本的世界存檔，方便之後下載回顧。
+              收錄葉離 / 花祭四個 Minecraft 原味生存版本的世界存檔，下載後即可重溫曾經探索與建造的世界。
             </p>
 <div class="downloadStats">
 <div class="downloadStat">
@@ -3052,9 +3106,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </table>
 </div>
 </div>
-<p class="downloadFootnote">
-          小提示：如果之後要新增地圖，只需要複製其中一個 <code>&lt;tr&gt;</code>，再更換版本、大小、日期與 Google Drive 連結即可。
-        </p>
+<p class="downloadFootnote">地圖存檔可供回顧與探索；請使用列表標示的 Minecraft 版本開啟。</p>
 </div>
 </section>
 <section class="section" id="gallery">
@@ -3066,34 +3118,34 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </div>
 </div>
 <div class="galleryGrid">
-<div class="galleryItem big" style="--img:url('../pitcure/1.16.5/1.png');">
+<div class="galleryItem big" style="--img:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/1.png');" data-image="https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/1.png" role="button" tabindex="0">
 <div class="galleryCaption">
 <strong>星巴克</strong>
 <span>鯨魚鎮代表建築之一。</span>
 </div>
 </div>
-<div class="galleryItem" style="--img:url('../pitcure/1.16.5/2.png');">
+<div class="galleryItem" style="--img:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/2.png');" data-image="https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/2.png" role="button" tabindex="0">
 <div class="galleryCaption">
 <strong>紅石音樂</strong>
 <span>版本中的紅石與音樂回憶。</span>
 </div>
 </div>
-<div class="galleryItem" style="--img:url('../pitcure/1.16.5/3.png');">
+<div class="galleryItem" style="--img:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/3.png');" data-image="https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/3.png" role="button" tabindex="0">
 <div class="galleryCaption">
 <strong>雕像</strong>
 <span>城鎮地標與裝飾建築。</span>
 </div>
 </div>
-<div class="galleryItem" style="--img:url('../pitcure/1.16.5/4.png');">
+<div class="galleryItem" style="--img:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/4.png');" data-image="https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/4.png" role="button" tabindex="0">
 <div class="galleryCaption">
-<strong>更多回憶</strong>
-<span>可替換成其他圖片。</span>
+<strong>燈燈酒吧</strong>
+<span>鯨魚鎮的生活建築。</span>
 </div>
 </div>
-<div class="galleryItem" style="--img:url('../pitcure/1.16.5/5.png');">
+<div class="galleryItem" style="--img:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/5.png');" data-image="https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.16.5/5.png" role="button" tabindex="0">
 <div class="galleryCaption">
-<strong>版本紀錄</strong>
-<span>保留不同時期的畫面。</span>
+<strong>花鋪</strong>
+<span>鯨魚鎮的建築回憶。</span>
 </div>
 </div>
 </div>
@@ -3109,29 +3161,97 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 <div class="timeline">
 <article class="timelineItem">
 <div><span class="timelineVersion">1.16.5</span></div>
-<div class="timelineText">
-<h3>原味生存回憶頁已建立</h3>
-<p>包含鯨魚鎮、建築卡片、參與成員與圖片記錄。</p>
-</div>
+<div class="timelineText"><h3>最初的生存世界</h3><p>鯨魚鎮、主城與成員共同建造的生活空間。</p></div>
 </article>
 <article class="timelineItem">
-<div><span class="timelineVersion">1.19</span></div>
-<div class="timelineText">
-<h3>資料整理中</h3>
-<p>可以之後新增 `1.19.html`，並在傳送門中改成可點擊。</p>
-</div>
+<div><span class="timelineVersion">1.19.1</span></div>
+<div class="timelineText"><h3>分居建築的開始</h3><p>屋子區、維他命與鈞的基地、山谷及繁花森林，留下豐富的建築紀錄。</p></div>
 </article>
 <article class="timelineItem">
-<div><span class="timelineVersion">未來</span></div>
-<div class="timelineText">
-<h3>更多版本預留</h3>
-<p>未來可擴充更多版本、活動、地圖與玩家回憶頁。</p>
-</div>
+<div><span class="timelineVersion">1.20.1</span></div>
+<div class="timelineText"><h3>生存世界的延續</h3><p>回顧這個版本的建築、地標及遊戲截圖。</p></div>
+</article>
+<article class="timelineItem">
+<div><span class="timelineVersion">1.21</span></div>
+<div class="timelineText"><h3>新的世界與回憶</h3><p>收錄 1.21 原味生存時期的建築與探索片段。</p></div>
 </article>
 </div>
 </section>
 <p class="footerNote">葉離社群 · 麥塊回憶</p>
 </main>
+
+<dialog id="galleryViewer" aria-labelledby="galleryViewerTitle">
+ <header class="viewerHead"><div class="viewerTitle" id="galleryViewerTitle" aria-live="polite">圖片預覽</div><button type="button" class="viewerClose" aria-label="關閉圖片預覽">×</button></header>
+ <button type="button" class="viewerPrev" aria-label="上一張圖片">‹</button>
+ <div class="viewerStage"><img class="viewerImage" alt=""/><div class="viewerStatus" role="status" hidden></div></div>
+ <button type="button" class="viewerNext" aria-label="下一張圖片">›</button>
+ <div class="viewerActions"><button type="button" class="viewerDownload">下載圖片</button></div>
+</dialog>
+<script id="floest-hub-gallery-viewer">
+(() => {
+ const cards=[...document.querySelectorAll('#gallery .galleryItem[data-image]')];
+ const dialog=document.getElementById('galleryViewer');
+ if(!dialog || !cards.length)return;
+ const stage=dialog.querySelector('.viewerStage'),img=dialog.querySelector('.viewerImage');
+ const title=dialog.querySelector('.viewerTitle'),status=dialog.querySelector('.viewerStatus');
+ const download=dialog.querySelector('.viewerDownload'),close=dialog.querySelector('.viewerClose');
+ const prev=dialog.querySelector('.viewerPrev'),next=dialog.querySelector('.viewerNext');
+ let current=0,lastCard=null;
+ const name=i=>cards[i].querySelector('.galleryCaption strong')?.textContent.trim() || '圖片';
+ function fit(){
+  if(!img.naturalWidth || !img.naturalHeight || !stage.clientWidth || !stage.clientHeight)return;
+  const scale=Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight);
+  img.style.width=Math.floor(img.naturalWidth*scale)+'px';
+  img.style.height=Math.floor(img.naturalHeight*scale)+'px';
+ }
+ function show(i){
+  current=(i+cards.length)%cards.length;
+  title.textContent=name(current)+' · '+(current+1)+' / '+cards.length;
+  img.style.removeProperty('width');img.style.removeProperty('height');
+  img.alt=name(current);
+  status.hidden=true;
+  img.src=cards[current].dataset.image;
+  if(img.complete)requestAnimationFrame(fit);
+ }
+ cards.forEach((card,i)=>{
+  card.setAttribute('aria-label','放大查看：'+name(i));
+  const open=()=>{
+   lastCard=card;
+   if(!dialog.open){dialog.showModal();document.body.classList.add('gallery-viewer-open');}
+   show(i);close.focus();
+  };
+  card.addEventListener('click',open);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ });
+ img.addEventListener('load',()=>{status.hidden=true;fit();});
+ img.addEventListener('error',()=>{status.textContent='圖片暫時無法載入';status.hidden=false;});
+ window.addEventListener('resize',fit);
+ if('ResizeObserver'in window)new ResizeObserver(fit).observe(stage);
+ close.addEventListener('click',()=>dialog.close());
+ prev.addEventListener('click',()=>show(current-1));
+ next.addEventListener('click',()=>show(current+1));
+ stage.addEventListener('click',e=>{if(e.target===stage)dialog.close();});
+ dialog.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1));}
+ });
+ dialog.addEventListener('close',()=>{
+  document.body.classList.remove('gallery-viewer-open');img.removeAttribute('src');lastCard?.focus({preventScroll:true});status.hidden=true;
+ });
+ download.addEventListener('click',async()=>{
+  const url=cards[current].dataset.image,filename=name(current).replace(/[\\/:*?"<>|]/g,'_')+'.png';
+  download.disabled=true;download.textContent='下載中…';
+  try {
+   const response=await fetch(url);
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const blobUrl=URL.createObjectURL(await response.blob()),a=document.createElement('a');
+   a.href=blobUrl;a.download=filename;document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);
+  } catch(e) {alert('圖片暫時無法下載，請稍後再試。');}
+  finally {download.disabled=false;download.textContent='下載圖片';}
+ });
+})();
+</script>
+
 <script>
     (() => {
       const dropdown = document.getElementById('minecraftDropdown');
