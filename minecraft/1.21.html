@@ -2411,6 +2411,115 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 }
 
 </style>
+<style id="floest-gallery-full-view">
+/* Viewport-fitted, uncropped image preview. */
+html:has(body.lightbox-open), body.lightbox-open {
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+body.fl-site #imageLightbox {
+  display:grid;
+  grid-template-columns:52px minmax(0,1fr) 52px;
+  grid-template-rows:48px minmax(0,1fr) 48px;
+  grid-template-areas:"header header header" "prev image next" ". actions .";
+  gap:10px 12px;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  box-sizing:border-box;
+  padding: max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  background:rgba(8,15,19,.97);
+  backdrop-filter:blur(10px);
+  overflow:hidden;
+  z-index:6000!important;
+}
+#imageLightbox .lightbox-topbar {
+  grid-area:header;
+  position:static;
+  width:100%;
+  margin:0;
+  min-width:0;
+}
+#imageLightbox .lightbox-title {
+  font-size:clamp(14px,1.6vw,17px);
+  font-weight:700;
+}
+#imageLightbox .lightbox-stage {
+  grid-area:image;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:0;
+  min-width:0;
+  width:100%;
+  height:100%;
+}
+#imageLightbox .lightbox-image {
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+  background:transparent;
+  box-shadow:none;
+  border-radius:0;
+  flex-shrink:0;
+}
+#imageLightbox .lightbox-image:not([src]),
+#imageLightbox .lightbox-image[src=""] { visibility:hidden; }
+#imageLightbox .lightbox-nav {
+  position:static;
+  align-self:center;
+  justify-self:center;
+  width:48px;
+  height:54px;
+  transform:none;
+}
+#imageLightbox .lightbox-nav:hover { transform:none; }
+#imageLightbox .lightbox-prev {grid-area:prev;}
+#imageLightbox .lightbox-next {grid-area:next;}
+#imageLightbox .lightbox-actions {
+  grid-area:actions;
+  position:static;
+  justify-self:center;
+  align-self:center;
+  transform:none;
+  min-width:0;
+}
+#imageLightbox .lightbox-download {
+  white-space:nowrap;
+  min-height:44px;
+  background:#247c68;
+}
+#imageLightbox .lightbox-download:hover { transform:none; background:#2e927a; }
+@media(max-width:680px) {
+  body.fl-site #imageLightbox {
+    grid-template-columns:48px minmax(0,1fr) 48px;
+    grid-template-rows:44px minmax(0,1fr) 48px;
+    grid-template-areas:"header header header" "image image image" "prev actions next";
+    gap:8px 8px;
+    padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  }
+  #imageLightbox .lightbox-nav {width:44px;height:44px;}
+  #imageLightbox .lightbox-close {width:40px;height:40px;}
+  #imageLightbox .lightbox-download {padding:0 14px;}
+}
+@media(max-height:440px) and (orientation:landscape) {
+  body.fl-site #imageLightbox {
+    grid-template-columns:44px minmax(0,1fr) 44px;
+    grid-template-rows:36px minmax(0,1fr) 36px;
+    grid-template-areas:"header header header" "prev image next" ". actions .";
+    gap:5px 8px;
+    padding:6px 8px;
+  }
+  #imageLightbox .lightbox-close, #imageLightbox .lightbox-nav {width:36px;height:36px;}
+  #imageLightbox .lightbox-download {min-height:34px;}
+}
+</style>
 </head>
 <body class="fl-site fl-version"><div aria-hidden="true" class="fl-progress"></div>
 <main class="page">
@@ -2486,7 +2595,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </svg></div>
 <div class="eyebrow sea"><span class="dot"></span> 原味生存回憶</div>
 <h1 class="heroTitle">1.21<span>原味生存</span></h1>
-<p class="heroDesc">這裡整理葉離 / 花祭成員在 1.21 原味生存時期的建築、地標與回憶卡片。圖片路徑已設定為 ../data/1.21/1.png 到 ../data/1.21/26.png。</p>
+<p class="heroDesc">這裡整理葉離 / 花祭成員在 1.21 原味生存時期的建築、地標與回憶卡片。</p>
 <div class="heroActions">
 <a class="actionBtn" href="#buildings">查看建築</a>
 <a class="actionBtn ghostBtn" href="https://itzseir.github.io/FloestSMP/">返回社群首頁</a>
@@ -2499,7 +2608,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 <div class="playerBlock">
 <p class="playerLabel">玩家</p>
 <div class="chips">
-<span class="chip">待補資料</span>
+<span class="chip">暫無成員名單</span>
 </div>
 </div>
 </div>
@@ -2509,15 +2618,15 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 <div>
 
 <h2 class="sectionTitle">建築回憶</h2>
-<p class="sectionDesc">這裡收錄 1.21 版本的建築圖片與回憶卡片，之後可再補上建築名稱與參與者。</p>
+<p class="sectionDesc">收錄 1.21 時期的建築與地標，回顧成員在生存世界留下的足跡。</p>
 </div>
 </div>
 <div class="townIntro">
-<div class="quoteBox">目前已先建立 1.21 版本頁，並預留 1.png 到 26.png 的展示位置。你之後只需要補上建築名稱、建造者、美化者與輔助資料即可。</div>
+<div class="quoteBox">本頁共有 26 筆建築紀錄，保存了這段生存時光的珍貴回憶。</div>
 </div><div class="mem-grid">
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 1</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/1.png');"></div>
@@ -2538,7 +2647,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 2</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/2.png');"></div>
@@ -2559,7 +2668,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 3</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/3.png');"></div>
@@ -2580,7 +2689,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 4</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/4.png');"></div>
@@ -2601,7 +2710,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 5</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/5.png');"></div>
@@ -2622,7 +2731,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 6</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/6.png');"></div>
@@ -2643,7 +2752,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 7</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/7.png');"></div>
@@ -2664,7 +2773,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 8</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/8.png');"></div>
@@ -2685,7 +2794,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 9</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/9.png');"></div>
@@ -2706,7 +2815,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 10</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/10.png');"></div>
@@ -2727,7 +2836,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 11</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/11.png');"></div>
@@ -2748,7 +2857,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 12</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/12.png');"></div>
@@ -2769,7 +2878,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 13</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/13.png');"></div>
@@ -2790,7 +2899,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 14</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/14.png');"></div>
@@ -2811,7 +2920,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 15</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/15.png');"></div>
@@ -2832,7 +2941,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 16</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/16.png');"></div>
@@ -2853,7 +2962,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 17</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/17.png');"></div>
@@ -2874,7 +2983,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 18</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/18.png');"></div>
@@ -2895,7 +3004,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 19</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/19.png');"></div>
@@ -2916,7 +3025,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 20</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/20.png');"></div>
@@ -2937,7 +3046,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 21</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/21.png');"></div>
@@ -2958,7 +3067,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 22</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/22.png');"></div>
@@ -2979,7 +3088,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 23</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/23.png');"></div>
@@ -3000,7 +3109,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 24</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/24.png');"></div>
@@ -3021,7 +3130,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 25</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/25.png');"></div>
@@ -3042,7 +3151,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 </article>
 <article class="mem-card">
 <div class="mem-head">
-<span class="mem-pill"><span class="pillDot"></span>待填寫</span>
+<span class="mem-pill"><span class="pillDot"></span>回憶紀錄</span>
 <h3 class="mem-title">建築 26</h3>
 </div>
 <div class="mem-middle" style="background-image:url('https://raw.githubusercontent.com/ItzSeir/FloestSMP/main/data/1.21/26.png');"></div>
@@ -3071,7 +3180,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
 <button aria-label="關閉圖片預覽" class="lightbox-close" id="lightboxClose" type="button">×</button>
 </div>
 <button aria-label="上一張圖片" class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button">‹</button>
-<img alt="放大圖片" class="lightbox-image" id="lightboxImage" src=""/>
+<div class="lightbox-stage"><img alt="放大圖片" class="lightbox-image" id="lightboxImage" src=""/></div>
 <button aria-label="下一張圖片" class="lightbox-nav lightbox-next" id="lightboxNext" type="button">›</button>
 <div class="lightbox-actions">
 <button class="lightbox-download" id="lightboxDownload" type="button">⬇ 下載圖片</button>
@@ -3082,6 +3191,23 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
       const imageCards = [...document.querySelectorAll('.mem-middle')];
       const lightbox = document.getElementById('imageLightbox');
       const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxStage = lightbox.querySelector('.lightbox-stage');
+      function fitLightboxImage() {
+        if (!lightboxImage.naturalWidth || !lightboxImage.naturalHeight) return;
+        const w = lightboxStage.clientWidth;
+        const h = lightboxStage.clientHeight;
+        if (!w || !h) return;
+        const fit = Math.min(w / lightboxImage.naturalWidth, h / lightboxImage.naturalHeight);
+        lightboxImage.style.width = Math.floor(lightboxImage.naturalWidth * fit) + 'px';
+        lightboxImage.style.height = Math.floor(lightboxImage.naturalHeight * fit) + 'px';
+      }
+      lightboxImage.addEventListener('load', fitLightboxImage);
+      window.addEventListener('resize', fitLightboxImage);
+      if ('ResizeObserver' in window) {
+        const imageStageObserver = new ResizeObserver(fitLightboxImage);
+        imageStageObserver.observe(lightboxStage);
+      }
+
       const lightboxTitle = document.getElementById('lightboxTitle');
       const closeButton = document.getElementById('lightboxClose');
       const previousButton = document.getElementById('lightboxPrev');
@@ -3114,7 +3240,10 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
         const imageUrl = getImageUrl(selectedCard);
         const title = getImageTitle(selectedCard, currentIndex);
 
+        lightboxImage.style.removeProperty('width');
+        lightboxImage.style.removeProperty('height');
         lightboxImage.src = imageUrl;
+        if (lightboxImage.complete) requestAnimationFrame(fitLightboxImage);
         lightboxImage.alt = `${title} 放大圖片`;
         lightboxTitle.textContent = `${title} · ${currentIndex + 1} / ${imageCards.length}`;
       }
@@ -3153,7 +3282,7 @@ html[data-theme="dark"] body.fl-docs .topbar .topLink {
       nextButton.addEventListener('click', () => showImage(currentIndex + 1));
 
       lightbox.addEventListener('click', event => {
-        if (event.target === lightbox) closeLightbox();
+        if (event.target === lightbox || event.target === lightboxStage) closeLightbox();
       });
 
       document.addEventListener('keydown', event => {
